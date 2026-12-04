@@ -41,8 +41,10 @@
 .vk-facts{grid-template-columns:repeat(3,minmax(0,1fr));padding:clamp(22px,3vw,40px);border-radius:22px;background:var(--vk-pale)}
 .vk-facts dt{font-size:clamp(22px,1.94vw,32px);font-weight:700;letter-spacing:-.045em;color:var(--vk-blue);line-height:1.16;margin-bottom:7px}
 .vk-facts dd{margin:0;line-height:1.4}
-.vk-application,.vk-art,.vk-story__end,.vk-launch-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(24px,5vw,76px)}
-.vk-application{margin-top:clamp(36px,5vw,74px)}
+.vk-art,.vk-story__end,.vk-launch-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(24px,5vw,76px)}
+.vk-application{margin-top:clamp(36px,5vw,74px);scroll-margin-top:112px}
+.vk-application .vk-text p{margin-bottom:0}
+.vk-application .vk-figure{max-width:790px;margin-top:clamp(16px,2vw,28px)}
 .vk-application img{background:#fff;border:1px solid var(--vk-line)}
 .vk-art{margin-top:clamp(48px,7vw,96px);grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:0;border-radius:26px;overflow:hidden;background:var(--vk-pale)}
 .vk-art img{display:block;width:100%;height:clamp(225px,29vw,460px);object-fit:cover;object-position:center 56%}
@@ -71,8 +73,8 @@
 .vk-lightbox button{cursor:pointer;border:0;border-radius:8px;background:#edf3f9;color:#142c4f;width:44px;height:42px;font-size:28px}
 .vk-lightbox img{display:block;margin:auto;max-width:100%;max-height:76vh;object-fit:contain}
 @media(max-width:760px){
- .vk-offers,.vk-facts,.vk-application,.vk-art,.vk-story__head,.vk-story__end,.vk-launch-panel{grid-template-columns:1fr}
- .vk-application,.vk-art,.vk-story__end,.vk-launch-panel{gap:18px}
+ .vk-offers,.vk-facts,.vk-art,.vk-story__head,.vk-story__end,.vk-launch-panel{grid-template-columns:1fr}
+ .vk-art,.vk-story__end,.vk-launch-panel{gap:18px}
  .vk-art{gap:0}
  .vk-story__photos{grid-template-columns:repeat(2,minmax(0,1fr))}
  .vk-photo--team{grid-row:auto;grid-column:span 2}
@@ -105,7 +107,7 @@
 .vk-hero .crumbs [aria-current="page"]{opacity:1;color:#d2e1f2}
 .vk-story__head{align-items:start}
 
-.vk-application,.vk-art,.vk-story__end,.vk-launch-panel{align-items:start}
+.vk-art,.vk-story__end,.vk-launch-panel{align-items:start}
 .vk-art__media{min-width:0;position:relative}
 .vk-art__slides{position:relative;aspect-ratio:1.6;overflow:hidden;background:#0c2a50}
 .vk-art__slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
