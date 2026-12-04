@@ -45,86 +45,22 @@ const carousel = document.querySelector('[data-carousel]');
 if (carousel) {
   const slides = [...carousel.querySelectorAll('[data-slide]')];
   const controls = carousel.querySelector('.vk-art__controls');
-  const count = carousel.querySelector('[data-count]');
   const status = carousel.querySelector('[data-carousel-status]');
-  const rotation = carousel.querySelector('[data-rotation]');
   let index = 0;
-  let rotating = !motionPreference.matches;
-  let visible = !('IntersectionObserver' in window);
-  let hovered = false;
-  let focused = false;
-  let timer;
-
-  function updateControl() {
-    rotation.textContent = rotating ? 'Пауза' : 'Автопрокрутка';
-    rotation.setAttribute('aria-label', rotating ? 'Приостановить автопрокрутку' : 'Включить автопрокрутку');
-  }
-
-  function schedule() {
-    window.clearTimeout(timer);
-    if (rotating && visible && !hovered && !focused && !document.hidden) {
-      timer = window.setTimeout(() => show(index + 1), 6500);
-    }
-  }
-
-  function show(next, announce = false) {
-    slides[index].classList.remove('is-active');
-    slides[index].setAttribute('aria-hidden', 'true');
-    index = (next + slides.length) % slides.length;
-    slides[index].classList.add('is-active');
-    slides[index].removeAttribute('aria-hidden');
-    count.textContent = (index + 1) + ' / ' + slides.length;
-    if (announce) status.textContent = 'Кадр ' + (index + 1) + ' из ' + slides.length + '. ' + slides[index].querySelector('figcaption').textContent;
-    schedule();
-  }
 
   function move(step) {
-    rotating = false;
-    updateControl();
-    show(index + step, true);
+    slides[index].classList.remove('is-active');
+    slides[index].setAttribute('aria-hidden', 'true');
+    index = (index + step + slides.length) % slides.length;
+    const slide = slides[index];
+    slide.classList.add('is-active');
+    slide.removeAttribute('aria-hidden');
+    status.textContent = 'Кадр ' + (index + 1) + ' из ' + slides.length + '. ' + slide.querySelector('figcaption').textContent;
   }
 
   carousel.querySelector('[data-prev]').addEventListener('click', () => move(-1));
   carousel.querySelector('[data-next]').addEventListener('click', () => move(1));
-  rotation.addEventListener('click', () => {
-    rotating = !rotating;
-    updateControl();
-    schedule();
-  });
-  carousel.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') hovered = true;
-    schedule();
-  });
-  carousel.addEventListener('pointerleave', () => {
-    hovered = false;
-    schedule();
-  });
-  carousel.addEventListener('focusin', () => {
-    focused = true;
-    schedule();
-  });
-  carousel.addEventListener('focusout', (event) => {
-    focused = carousel.contains(event.relatedTarget);
-    schedule();
-  });
-  document.addEventListener('visibilitychange', schedule);
-  motionPreference.addEventListener('change', (event) => {
-    if (event.matches) {
-      rotating = false;
-      updateControl();
-      schedule();
-    }
-  });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      schedule();
-    }, { threshold: .35 });
-    observer.observe(carousel);
-  }
   controls.hidden = false;
-  updateControl();
-  schedule();
 }
 
 if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
